@@ -82,7 +82,7 @@ document.getElementById("fixc").onclick=function(){d.close()};
 document.getElementById("fixf").addEventListener("submit",async function(e){e.preventDefault();
 var b=new URLSearchParams();b.append("entry.1942063102","תיקון: סמל שלמה יקיר שרם הי\"ד");b.append("entry.822597436",document.getElementById("fixt").value.trim()+"\n(דף: "+location.href+")");
 m.textContent="שולח…";try{await fetch("https://docs.google.com/forms/d/e/1FAIpQLSeU0YjsZFmSrahwXsjYrPz83fsJKP4f1p0ZYHLa2k9y-m6gBA/formResponse",{method:"POST",mode:"no-cors",body:b});
-m.textContent="הבקשה התקבלה, תודה! התיקון ייכנס לדף בדרך כלל תוך 2–3 ימים.";}catch(x){m.textContent="השליחה נכשלה. בדקו את החיבור ונסו שוב.";}});})();</script>
+m.textContent="הבקשה התקבלה, תודה! התיקון ייכנס לדף בדרך כלל תוך 2–3 ימים.";setTimeout(function(){d.close()},2500);}catch(x){m.textContent="השליחה נכשלה. בדקו את החיבור ונסו שוב.";}});})();</script>
 <script>(function(){var n=["972","54","548","3520"].join("");document.querySelectorAll("[data-c]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=a.getAttribute("data-c");location.href=t==="w"?"https://wa.me/"+n+"?text="+encodeURIComponent("שלום רות, פונה לגבי דף עלייה לקבר: "+(document.querySelector("h1")?document.querySelector("h1").textContent:"")):"tel:+"+n;});});})();</script>
 </body>
 </html>

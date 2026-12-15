@@ -96,7 +96,7 @@ function show() {
     $('status').textContent = res.length ? `נמצאו ${res.length}` : 'עדיין אין דף לשם הזה.';
   }
   $('list').innerHTML = res.map(row).join('');
-  $('ask').hidden = !q;
+  $('ask').hidden = !q; $('askb').hidden = false;
   if (q) $('askt').textContent = res.length ? `לא מצאתם את מי שחיפשתם? אפשר לבקש דף עבור "${$('q').value.trim()}".` : `אפשר לבקש שנכין דף עבור "${$('q').value.trim()}".`;
 }
 $('q').addEventListener('input', show);
@@ -119,7 +119,9 @@ async function send(nameOnly) {
   $('msg').textContent = 'שולח…';
   try {
     await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
-    $('msg').textContent = 'הבקשה התקבלה, תודה! הדף יוכן בדרך כלל תוך 2–3 ימים ויופיע כאן בחיפוש. בדף החלל יהיה גם כפתור להורדת הקובץ להדפסה.';
+    const okm = 'הבקשה התקבלה, תודה! הדף יוכן בדרך כלל תוך 2–3 ימים ויופיע כאן בחיפוש. בדף החלל יהיה גם כפתור להורדת הקובץ להדפסה.';
+    $('msg').textContent = okm;
+    setTimeout(() => { $('dlg').close(); $('askt').textContent = okm; $('askb').hidden = true; }, 2500);
   } catch (e) { $('msg').textContent = 'השליחה נכשלה. בדקו את החיבור ונסו שוב.'; }
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); send(false); });
