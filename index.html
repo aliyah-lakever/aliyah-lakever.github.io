@@ -36,10 +36,13 @@ main{max-width:760px;margin:0 auto;padding:12px 18px 80px}
 .r small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 .btn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 .btn.go{background:var(--acc);color:var(--bg)}
+.contact{max-width:760px;margin:0 auto;padding:16px 18px 40px;text-align:center;color:var(--mute,#555);font-size:15px}
+.contact a{color:inherit;font-weight:600}
 .ask{margin:22px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 .ask p{margin:0 0 10px}
 </style>
 <main><p id="status">טוען רשימת שמות…</p><div id="list"></div><div id="ask" class="ask" hidden><p id="askt"></p><button class="btn go" id="askb">בקשה ליצירת דף</button></div></main>
+<footer class="contact">משהו לא עובד או צריך עזרה? אפשר לפנות לרות: <a href="tel:+972545483520" dir="ltr">054-5483520</a></footer>
 <style>
 dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0008}
@@ -61,7 +64,6 @@ textarea{min-height:80px}
 <label for="rk">דרגה <span>(אם יש)</span></label><input type="text" id="rk" placeholder='למשל סמ"ר'>
 <div class="two"><div><label for="fa">שם האב</label><input type="text" id="fa"></div><div><label for="mo">שם האם</label><input type="text" id="mo"></div></div>
 <label for="nu">נוסח</label><select id="nu"><option value="">לא יודע/ת</option><option>אשכנזי</option><option>ספרדי / עדות המזרח</option><option>תימני</option><option>חב"ד</option><option>אחר</option></select>
-<label for="em">לשלוח קובץ להדפסה אל <span>(דוא"ל, רשות)</span></label><input type="email" id="em" inputmode="email" dir="ltr">
 <label for="sp">בקשה מיוחדת</label><textarea id="sp"></textarea>
 <div class="acts"><button class="btn go" type="submit">שליחה</button><button class="btn" type="button" id="skip">שליחה עם השם בלבד</button><button class="btn" type="button" id="cancel">ביטול</button></div>
 <p id="msg" role="status"></p>
@@ -110,14 +112,14 @@ function open(name) {
 }
 async function send(nameOnly) {
   const v = id => nameOnly ? '' : $(id).value.trim();
-  const data = { name: asked, first: v('fn'), last: v('ln'), rank: v('rk'), father: v('fa'), mother: v('mo'), nusach: v('nu'), email: v('em'), special: v('sp') };
+  const data = { name: asked, first: v('fn'), last: v('ln'), rank: v('rk'), father: v('fa'), mother: v('mo'), nusach: v('nu'), special: v('sp') };
   if (!FORM.action) { $('msg').textContent = 'שליחת בקשות עוד לא הופעלה באתר. אנא נסו שוב בקרוב.'; return; }
   const body = new URLSearchParams();
   for (const k in data) if (FORM.fields[k]) body.append(FORM.fields[k], data[k]);
   $('msg').textContent = 'שולח…';
   try {
     await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
-    $('msg').textContent = 'הבקשה התקבלה, תודה! הדף יוכן בדרך כלל תוך 2–3 ימים, ויופיע כאן בחיפוש. אם השארתם כתובת מייל, הקובץ להדפסה יישלח אליה כשיהיה מוכן.';
+    $('msg').textContent = 'הבקשה התקבלה, תודה! הדף יוכן בדרך כלל תוך 2–3 ימים ויופיע כאן בחיפוש. בדף החלל יהיה גם כפתור להורדת הקובץ להדפסה.';
   } catch (e) { $('msg').textContent = 'השליחה נכשלה. בדקו את החיבור ונסו שוב.'; }
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); send(false); });
