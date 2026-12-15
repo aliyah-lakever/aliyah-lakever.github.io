@@ -117,7 +117,7 @@ async function send(nameOnly) {
   $('msg').textContent = 'שולח…';
   try {
     await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
-    $('msg').textContent = 'הבקשה נשלחה. תודה! נכין את הדף בהקדם.';
+    $('msg').textContent = 'הבקשה התקבלה, תודה! הדף יוכן בדרך כלל תוך 2–3 ימים, ויופיע כאן בחיפוש. אם השארתם כתובת מייל, הקובץ להדפסה יישלח אליה כשיהיה מוכן.';
   } catch (e) { $('msg').textContent = 'השליחה נכשלה. בדקו את החיבור ונסו שוב.'; }
 }
 $('f').addEventListener('submit', e => { e.preventDefault(); send(false); });
