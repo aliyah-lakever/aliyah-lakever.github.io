@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עלייה לקבר – דפי תפילה לחללי חרבות ברזל</title>
+<meta name="description" content="דפי עלייה לקבר מנוקדים לחללי מלחמת חרבות ברזל: תהילים, פרקי קי&quot;ט לפי אותיות השם ונשמה, קדיש ואל מלא רחמים. חיפוש לפי שם, קריאה בטלפון ובקשה ליצירת דף.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#111418);--ink:light-dark(#1c1f24,#e9e6df);--mute:light-dark(#6b6f76,#9aa0a8);--acc:light-dark(#0b3a63,#8fc0ec);--line:light-dark(#e4e1da,#262b33);--bar:light-dark(#0b3a63,#0c1f33);--card:light-dark(#fff,#171b21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bar);color:#fff;padding:28px 18px 22px;padding-top:max(28px,env(safe-area-inset-top))}
+header .in{max-width:760px;margin:0 auto}
+header h1{margin:0;font:700 34px/1.1 'Noto Serif Hebrew',serif}
+header p{margin:8px 0 0;opacity:.85;font-size:16px;max-width:60ch}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 18px}
+.search .in{max-width:760px;margin:0 auto;display:flex;gap:8px}
+#q{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);color:var(--ink)}
+#q:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<header><div class="in"><h1>עלייה לקבר</h1><p>דפי תפילה מנוקדים לחללי מלחמת חרבות ברזל, לקריאה בטלפון ליד הקבר ולהדפסה. חפשו לפי שם, ואם עדיין אין דף, אפשר לבקש שנכין.</p></div></header>
+<div class="search"><div class="in"><input id="q" type="search" placeholder="הקלידו שם של חלל/ה" aria-label="חיפוש לפי שם" autocomplete="off"></div></div>
+<style>
+main{max-width:760px;margin:0 auto;padding:12px 18px 80px}
+#status{color:var(--mute);font-size:15px;margin:8px 0}
+.r{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.r b{font-size:18px}
+.r small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.btn{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn.go{background:var(--acc);color:var(--bg)}
+.ask{margin:22px 0;padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.ask p{margin:0 0 10px}
+</style>
+<main><p id="status">טוען רשימת שמות…</p><div id="list"></div><div id="ask" class="ask" hidden><p id="askt"></p><button class="btn go" id="askb">בקשה ליצירת דף</button></div></main>
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+form{padding:20px}
+form h2{margin:0 0 4px;font:700 24px 'Noto Serif Hebrew',serif;color:var(--acc)}
+form .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+label span{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:80px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#msg{margin:12px 0 0;font-weight:600}
+</style>
+<dialog id="dlg"><form id="f" novalidate>
+<h2>בקשה ליצירת דף</h2>
+<p class="hint">כל השדות רשות. אפשר לשלוח רק עם השם, ואנחנו נשלים את הפרטים.</p>
+<div class="two"><div><label for="fn">שם פרטי</label><input type="text" id="fn"></div><div><label for="ln">שם משפחה</label><input type="text" id="ln"></div></div>
+<label for="rk">דרגה <span>(אם יש)</span></label><input type="text" id="rk" placeholder='למשל סמ"ר'>
+<div class="two"><div><label for="fa">שם האב</label><input type="text" id="fa"></div><div><label for="mo">שם האם</label><input type="text" id="mo"></div></div>
+<label for="nu">נוסח</label><select id="nu"><option value="">לא יודע/ת</option><option>אשכנזי</option><option>ספרדי / עדות המזרח</option><option>תימני</option><option>חב"ד</option><option>אחר</option></select>
+<label for="em">לשלוח קובץ להדפסה אל <span>(דוא"ל, רשות)</span></label><input type="email" id="em" inputmode="email" dir="ltr">
+<label for="sp">בקשה מיוחדת</label><textarea id="sp"></textarea>
+<div class="acts"><button class="btn go" type="submit">שליחה</button><button class="btn" type="button" id="skip">שליחה עם השם בלבד</button><button class="btn" type="button" id="cancel">ביטול</button></div>
+<p id="msg" role="status"></p>
+</form></dialog>
+<script>
+{
+// Google Form "בקשות לדפי עלייה לקבר - טופס מהאתר"; responses land in its linked Sheet.
+const FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSeU0YjsZFmSrahwXsjYrPz83fsJKP4f1p0ZYHLa2k9y-m6gBA/formResponse', fields: { name:'entry.1942063102', first:'entry.1199411943', last:'entry.676764576', rank:'entry.2025019108', father:'entry.628236633', mother:'entry.713537200', nusach:'entry.1467278595', email:'entry.1334576277', special:'entry.822597436' } };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).replace(/[֑-ׇ]/g,'').replace(/["'״׳`]/g,'').replace(/\s+/g,' ').trim();
+let names = [], asked = '';
+
+// pages.json: one record per finished page {n: name with rank, d: short line, p: page id}
+fetch('pages.json').then(r => r.json()).then(d => { names = d.map(x => ({...x, k: norm(x.n)})); show(); })
+  .catch(() => { $('status').textContent = 'לא הצלחנו לטעון את רשימת הדפים. נסו לרענן.'; });
+
+function row(x) {
+  const act = `<a class="btn go" href="p/${esc(x.p)}.html">לדף</a>`;
+  return `<div class="r"><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div>${act}</div>`;
+}
+function show() {
+  const q = norm($('q').value);
+  let res;
+  if (!q) { res = names; $('status').textContent = res.length ? `${res.length} דפים מוכנים` : 'עדיין אין דפים באתר. חפשו שם כדי לבקש דף.'; }
+  else {
+    const words = q.split(' ');
+    res = names.filter(x => words.every(w => x.k.includes(w))).slice(0, 40);
+    $('status').textContent = res.length ? `נמצאו ${res.length}` : 'עדיין אין דף לשם הזה.';
+  }
+  $('list').innerHTML = res.map(row).join('');
+  $('ask').hidden = !q;
+  if (q) $('askt').textContent = res.length ? `לא מצאתם את מי שחיפשתם? אפשר לבקש דף עבור "${$('q').value.trim()}".` : `אפשר לבקש שנכין דף עבור "${$('q').value.trim()}".`;
+}
+$('q').addEventListener('input', show);
+$('askb').addEventListener('click', () => open($('q').value.trim()));
+$('cancel').addEventListener('click', () => $('dlg').close());
+
+function open(name) {
+  asked = name;
+  $('f').reset(); $('msg').textContent = '';
+  const parts = name.replace(/^(\S*["'״]\S*)\s+/, (m, r) => { $('rk').value = r; return ''; }).split(' ');
+  $('fn').value = parts[0] || ''; $('ln').value = parts.slice(1).join(' ');
+  $('dlg').showModal();
+}
+async function send(nameOnly) {
+  const v = id => nameOnly ? '' : $(id).value.trim();
+  const data = { name: asked, first: v('fn'), last: v('ln'), rank: v('rk'), father: v('fa'), mother: v('mo'), nusach: v('nu'), email: v('em'), special: v('sp') };
+  if (!FORM.action) { $('msg').textContent = 'שליחת בקשות עוד לא הופעלה באתר. אנא נסו שוב בקרוב.'; return; }
+  const body = new URLSearchParams();
+  for (const k in data) if (FORM.fields[k]) body.append(FORM.fields[k], data[k]);
+  $('msg').textContent = 'שולח…';
+  try {
+    await fetch(FORM.action, { method: 'POST', mode: 'no-cors', body });
+    $('msg').textContent = 'הבקשה נשלחה. תודה! נכין את הדף בהקדם.';
+  } catch (e) { $('msg').textContent = 'השליחה נכשלה. בדקו את החיבור ונסו שוב.'; }
+}
+$('f').addEventListener('submit', e => { e.preventDefault(); send(false); });
+$('skip').addEventListener('click', () => send(true));
+}
+</script>
+</body>
+</html>
