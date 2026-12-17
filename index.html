@@ -79,7 +79,7 @@ const norm = s => String(s).replace(/[֑-ׇ]/g,'').replace(/["'״׳`]/g,'').repl
 let names = [], asked = '';
 
 // pages.json: one record per finished page {n: name with rank, d: short line, p: page id}
-fetch('pages.json').then(r => r.json()).then(d => { names = d.map(x => ({...x, k: norm(x.n)})); show(); })
+fetch('pages.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { names = d.map(x => ({...x, k: norm(x.n)})); show(); })
   .catch(() => { $('status').textContent = 'לא הצלחנו לטעון את רשימת הדפים. נסו לרענן.'; });
 
 function row(x) {
